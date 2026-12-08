@@ -1,0 +1,421 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VivahAura — Luxury Digital Wedding Invitations</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            playfair: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            dev: ['"Noto Sans Devanagari"', 'sans-serif'],
+          },
+          colors: {
+            pearl: '#FAF6F0',
+            pearlLight: '#FFFDF9',
+            burgundy: '#5D1829',
+            burgundyDeep: '#46101E',
+            gold: '#C59B43',
+            goldLight: '#DFBA69',
+            borderWarm: '#E9DEC9',
+            ink: '#26171B',
+            muted: '#6E5A5F',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: #FAF6F0;
+      color: #26171B;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF6F0; }
+    ::-webkit-scrollbar-thumb { background: rgba(197, 155, 67, 0.45); border-radius: 99px; }
+
+    /* ================= LUXURY DASHBOARD STYLES ================= */
+    .luxury-card {
+      background: #FFFDF9;
+      border: 1px solid #E9DEC9;
+      box-shadow: 0 22px 54px -24px rgba(93, 24, 41, 0.14), 0 4px 16px -4px rgba(197, 155, 67, 0.12);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, #5D1829 0%, #46101E 100%);
+      color: #FFFDF9;
+      box-shadow: 0 10px 24px -8px rgba(93, 24, 41, 0.5);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-burgundy:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-burgundy:active { transform: scale(0.98); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #DFBA69 0%, #C59B43 100%);
+      color: #46101E;
+      box-shadow: 0 10px 22px -8px rgba(197, 155, 67, 0.55);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-gold:active { transform: scale(0.98); }
+
+    .btn-outline-gold {
+      background: #FFFDF9;
+      border: 1.5px solid #C59B43;
+      color: #5D1829;
+      transition: all 0.2s ease;
+    }
+    .btn-outline-gold:hover { background: #FAF6F0; }
+
+    .pearl-bg {
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(197, 155, 67, 0.14) 0%, transparent 34%),
+        radial-gradient(circle at 100% 100%, rgba(93, 24, 41, 0.06) 0%, transparent 36%);
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, #5D1829 0%, #C59B43 45%, #5D1829 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 6s linear infinite;
+    }
+
+    /* ================= MOBILE PREVIEW SHELL ================= */
+    .mobile-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background: #FFFFFF;
+      box-shadow: 0 32px 96px -18px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ================= TEMPLATE 01: RAJWADA JAL MAHAL ================= */
+    .t1-door-l, .t1-door-r {
+      transition: transform 1.25s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.1s ease;
+    }
+    .t1-opened .t1-door-l { transform: translateX(-105%); opacity: 0.05; pointer-events: none; }
+    .t1-opened .t1-door-r { transform: translateX(105%); opacity: 0.05; pointer-events: none; }
+    .t1-opened .t1-door-seal { opacity: 0; transform: scale(0.88); pointer-events: none; }
+    .t1-door-seal { transition: opacity 0.5s ease, transform 0.5s ease; }
+
+    .t1-roller {
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #F6E2A8 0%, #D8B467 42%, #9E7223 84%, #734E12 100%);
+      box-shadow: 0 5px 12px rgba(92, 63, 16, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+      position: relative;
+      z-index: 5;
+    }
+    .t1-roller::before, .t1-roller::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 13px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #FCE9B5 0%, #C59B43 50%, #7C5414 100%);
+    }
+    .t1-roller::before { left: -4px; }
+    .t1-roller::after { right: -4px; }
+
+    .t1-scroll-paper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      background: linear-gradient(90deg, #EEDDC1 0%, #FCF6EA 10%, #FFFDF8 50%, #FCF6EA 90%, #EEDDC1 100%);
+    }
+    .t1-scroll.unrolled .t1-scroll-paper { max-height: 700px; opacity: 1; }
+
+    .t1-arch-outer {
+      border-radius: 50% 50% 24px 24px / 22% 22% 24px 24px;
+      padding: 7px;
+      background: linear-gradient(145deg, #8DAA91 0%, #68856F 100%);
+      box-shadow: 0 14px 32px -10px rgba(45, 74, 54, 0.22);
+    }
+    .t1-arch-inner {
+      border-radius: 49% 49% 18px 18px / 21% 21% 18px 18px;
+      background: linear-gradient(180deg, #FBFDF9 0%, #FFFFFF 100%);
+      border: 1px solid rgba(197, 155, 67, 0.45);
+    }
+
+    @keyframes pendulum {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(2.4deg); }
+    }
+    .pendulum-sway { animation: pendulum 5s ease-in-out infinite; transform-origin: top center; }
+
+    @keyframes birdsFly {
+      0% { transform: translateX(-30px) translateY(0px); opacity: 0.7; }
+      50% { transform: translateX(30px) translateY(-10px); opacity: 1; }
+      100% { transform: translateX(-30px) translateY(0px); opacity: 0.7; }
+    }
+    .birds-glide { animation: birdsFly 8s ease-in-out infinite; }
+
+    /* ================= TEMPLATE 02: GULAB BAGH WATERCOLOR ================= */
+    .t2-envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    .t2-opened .t2-envelope-flap { transform: rotateX(180deg); }
+    .t2-envelope-wrap { transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.45s, opacity 0.8s ease 0.55s; }
+    .t2-opened .t2-envelope-wrap { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+
+    .t2-petal {
+      position: absolute;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .t2-petal.gone { opacity: 0; pointer-events: none; }
+
+    .t2-deck-card {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    /* ================= TEMPLATE 03: SHAHI DARBAR TWILIGHT ================= */
+    .t3-curtain-l, .t3-curtain-r {
+      background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.02) 14px, rgba(255,255,255,0.04) 24px, rgba(0,0,0,0.22) 38px);
+      transition: transform 1.3s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.1s ease;
+    }
+    .t3-opened .t3-curtain-l { transform: translateX(-105%) skewX(-4deg); opacity: 0.1; pointer-events: none; }
+    .t3-opened .t3-curtain-r { transform: translateX(105%) skewX(4deg); opacity: 0.1; pointer-events: none; }
+    .t3-opened .t3-curtain-btn { opacity: 0; transform: scale(0.85); pointer-events: none; }
+    .t3-curtain-btn { transition: opacity 0.45s ease, transform 0.45s ease; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .star-twinkle { animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--dl, 0s); }
+
+    .ticket-pass {
+      position: relative;
+      background: linear-gradient(135deg, #2D1120 0%, #481529 100%);
+      border: 1.5px solid #DFBA69;
+    }
+    .ticket-pass::before, .ticket-pass::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1A0B14;
+      border: 1.5px solid #DFBA69;
+    }
+    .ticket-pass::before { left: -10px; }
+    .ticket-pass::after { right: -10px; }
+
+    /* ================= TEMPLATE 04: MANGAL KANKOTRI HERITAGE ================= */
+    .t4-book-wrap { perspective: 1400px; }
+    .t4-cover-page {
+      transform-origin: left center;
+      transition: transform 1.2s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.9s ease 0.3s;
+      backface-visibility: hidden;
+    }
+    .t4-opened .t4-cover-page { transform: rotateY(-135deg); opacity: 0; pointer-events: none; }
+
+    /* ================= TEMPLATE 05: IVORY AURA EDITORIAL ================= */
+    .t5-cover { transition: opacity 0.9s ease, transform 0.9s ease; }
+    .t5-opened .t5-cover { opacity: 0; transform: scale(1.04); pointer-events: none; }
+
+    .t5-foil-layer {
+      background: linear-gradient(125deg, #D9B768 0%, #F5E1A4 30%, #C59B43 55%, #F2DC9B 80%, #B48630 100%);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .t5-scratched .t5-foil-layer { opacity: 0; transform: scale(1.12); pointer-events: none; }
+
+    /* Ambient floating petals */
+    @keyframes floatDown {
+      0% { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(108%) translateX(26px) rotate(240deg); opacity: 0; }
+    }
+    .ambient-petal {
+      position: absolute;
+      pointer-events: none;
+      animation: floatDown var(--dur, 9s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 155, 67, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(197, 155, 67, 0); }
+    }
+    .pulse-gold { animation: pulseGold 2.2s infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/25 selection:text-burgundy">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[220] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="bg-burgundyDeep text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 border border-gold/40">
+      <span id="toast-icon" class="text-goldLight">✦</span>
+      <span id="toast-msg">Done!</span>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN DASHBOARD VIEW ==================== -->
+  <div id="dashboard-view" class="min-h-screen flex flex-col pearl-bg">
+
+    <!-- STICKY TOP HEADER -->
+    <header class="sticky top-0 z-40 bg-pearlLight/95 backdrop-blur-md border-b border-borderWarm">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2 shrink-0">
+          <div class="w-9 h-9 rounded-full bg-pearl border border-gold/70 flex items-center justify-center text-gold shadow-xs">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3.5C9.5 7.5 7 10.5 7 14C7 17 9.2 19.2 12 19.2C14.8 19.2 17 17 17 14C17 10.5 14.5 7.5 12 3.5Z"/>
+              <path d="M12 19.2C9 19.2 5 17.7 3.5 14.2M12 19.2C15 19.2 19 17.7 20.5 14.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-cinzel text-base sm:text-xl font-bold tracking-wide text-burgundy block leading-none">VivahAura</span>
+            <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.24em] text-gold font-semibold">Royal Invitations</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold text-muted">
+          <a href="#templates" data-i18n="navTemplates" class="hover:text-burgundy transition">Templates</a>
+          <a href="#features" data-i18n="navFeatures" class="hover:text-burgundy transition">Features</a>
+          <a href="#how-it-works" data-i18n="navHow" class="hover:text-burgundy transition">How It Works</a>
+          <a href="#contact" data-i18n="navContact" class="hover:text-burgundy transition">Contact</a>
+        </nav>
+
+        <!-- Right: 3-Language Switcher Pill + Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <div class="inline-flex items-center p-0.5 rounded-full bg-pearl border border-borderWarm shadow-inner text-[11px] font-bold">
+            <button onclick="setLanguage('en')" data-lang-btn="en" class="lang-btn px-2.5 py-1.5 rounded-full transition">EN</button>
+            <button onclick="setLanguage('hi')" data-lang-btn="hi" class="lang-btn px-2.5 py-1.5 rounded-full transition font-dev">हिंदी</button>
+            <button onclick="setLanguage('mr')" data-lang-btn="mr" class="lang-btn px-2.5 py-1.5 rounded-full transition font-dev">मराठी</button>
+          </div>
+
+          <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden w-9 h-9 rounded-full bg-pearlLight border border-borderWarm flex items-center justify-center text-burgundy">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-borderWarm bg-pearlLight px-5 py-4 space-y-3 text-sm font-semibold text-ink">
+        <a href="#templates" onclick="toggleMobileMenu()" data-i18n="navTemplates" class="block py-1 hover:text-burgundy">Templates</a>
+        <a href="#features" onclick="toggleMobileMenu()" data-i18n="navFeatures" class="block py-1 hover:text-burgundy">Features</a>
+        <a href="#how-it-works" onclick="toggleMobileMenu()" data-i18n="navHow" class="block py-1 hover:text-burgundy">How It Works</a>
+        <a href="#contact" onclick="toggleMobileMenu()" data-i18n="navContact" class="block py-1 hover:text-burgundy">Contact</a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="top" class="pt-11 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pearlLight border border-borderWarm text-[11px] font-semibold text-burgundy tracking-wider uppercase shadow-xs mb-4">
+          <span class="text-gold">✦</span> <span data-i18n="heroBadge">Luxury Digital Wedding Invitations</span>
+        </p>
+        <h1 class="font-cinzel text-3xl sm:text-5xl font-semibold text-ink leading-[1.18] tracking-tight">
+          <span data-i18n="heroTitle1">Royal Digital Wedding Invitations</span>
+          <span data-i18n="heroTitle2" class="font-serif italic font-normal shimmer-text block mt-1">Crafted to Impress</span>
+        </h1>
+        <p data-i18n="heroSub" class="mt-4 text-sm sm:text-base text-muted max-w-xl mx-auto leading-relaxed">
+          Cinematic palace-door reveals, interactive date spinners, Google Maps directions, soothing wedding music, and live guest RSVP — ready to share on WhatsApp.
+        </p>
+        <div class="mt-7 flex justify-center">
+          <a href="#templates" class="btn-burgundy px-8 py-3.5 rounded-full text-sm font-semibold flex items-center gap-2">
+            <span data-i18n="viewTemplatesBtn">View Templates</span> ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 PREMIUM TEMPLATES (STACKED 01 TO 05) -->
+    <section id="templates" class="py-6 sm:py-10 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-9">
+          <p data-i18n="tplEyebrow" class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">Signature Collection</p>
+          <h2 data-i18n="tplHeading" class="font-cinzel text-2xl sm:text-4xl font-semibold text-ink mt-1">Choose Your Royal Template</h2>
+        </div>
+
+        <div id="templates-stack" class="space-y-8">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-14 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <p data-i18n="featEyebrow" class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">Premium Experience</p>
+          <h2 data-i18n="featHeading" class="font-cinzel text-2xl sm:text-3xl font-semibold text-ink mt-1">Why Couples Choose VivahAura</h2>
+        </div>
+
+        <div id="features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART SHARING & LIVE RSVP TRACKING -->
+    <section class="py-8 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="luxury-card rounded-[28px] p-7">
+          <span class="inline-block px-3 py-1 rounded-full bg-pearl text-[10px] font-bold uppercase tracking-widest text-gold border border-borderWarm">WhatsApp Ready</span>
+          <h3 data-i18n="shareTitle" class="font-cinzel text-xl font-semibold text-burgundy mt-3">Smart Personalized Sharing</h3>
+          <p data-i18n="shareDesc" class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+            Share one elegant link across WhatsApp groups or send personalized family links with your couple names, venue directions, and ceremony schedule.
+          </p>
+        </div>
+        <div class="luxury-card rounded-[28px] p-7">
+          <span class="inline-block px-3 py-1 rounded-full bg-pearl text-[10px] font-bold uppercase tracking-widest text-gold border border-borderWarm">Guest Responses</span>
+          <h3 data-i18n="trackTitle" class="font-cinzel text-xl font-semibold text-burgundy mt-3">Live Guest RSVP Tracking</h3>
+          <p data-i18n="trackDesc" class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+            Guests confirm attendance, exact headcount, ceremony choices, and send heartfelt blessings right inside the invitation — no app needed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (3 STEPS) -->
+    <section id="how-it-works" class="py-12 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto luxury-card rounded-[32px] p-7 sm:p-10">
+        <div class="text-center mb-8">
+          <p data-i18n="howEyebrow" class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">Simple 3-Step Process</p>
+          <h2 data-i18n="howHeading" class="font-cinzel text-2xl sm:text-3xl font-semibold text-ink mt-1">How It Works</h2>
+        </div>
+        <di
